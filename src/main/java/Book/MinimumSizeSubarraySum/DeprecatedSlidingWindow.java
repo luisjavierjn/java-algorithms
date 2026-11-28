@@ -1,0 +1,60 @@
+package Book.MinimumSizeSubarraySum;
+
+import java.util.*;
+
+// Book section 23.3 Deprecated Java Solution.
+public class DeprecatedSlidingWindow implements Strategy {
+    @Override
+    public int minSubArrayLen(int s, int[] nums) {
+        if (nums == null || nums.length == 0) {
+            return 0;
+        }
+        if (nums.length == 1 && nums[0] < s) {
+            return 0;
+        }
+
+        // initialize min length to be the input array length
+        int result = nums.length;
+
+        int i = 0;
+        long sum = nums[0];
+
+        for (int j = 0; j < nums.length; ) {
+            if (i == j) {
+                if (nums[i] >= s) {
+                    return 1; // if single elem is large enough
+                } else {
+                    j++;
+
+                    if (j < nums.length) {
+                        sum = sum + nums[j];
+                    } else {
+                        return result;
+                    }
+                }
+            } else {
+                // if sum is large enough, move left cursor
+                if (sum >= s) {
+                    result = Math.min(j - i + 1, result);
+                    sum = sum - nums[i];
+                    i++;
+                    // if sum is not large enough, move right cursor
+                } else {
+                    j++;
+
+                    if (j < nums.length) {
+                        sum = sum + nums[j];
+                    } else {
+                        if (i == 0) {
+                            return 0;
+                        } else {
+                            return result;
+                        }
+                    }
+                }
+            }
+        }
+
+        return result;
+    }
+}

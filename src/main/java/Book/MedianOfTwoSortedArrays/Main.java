@@ -1,5 +1,6 @@
 package Book.MedianOfTwoSortedArrays;
 
+// Chapter 6: Median of Two Sorted Arrays
 // There are two sorted arrays A and B of size m and n respectively. Find the median of the
 // two sorted arrays. The overall run time complexity should be O(log (m+n)).
 //
@@ -12,18 +13,17 @@ package Book.MedianOfTwoSortedArrays;
 // For normal cases(all other cases), we need to move the pointer at the pace of half of
 // an array length to get log(n) time.
 public class Main {
-    public static int findKth(int[] A, int[] B, int k,
-                              int aStart, int aEnd, int bStart, int bEnd) {
+    static Strategy sol1 = new KthElement();
+    static Strategy sol2 = new MedianComparison();
+
+    public static int findKth(int[] A, int[] B, int k, int aStart, int aEnd, int bStart, int bEnd) {
         int aLen = aEnd - aStart + 1;
         int bLen = bEnd - bStart + 1;
         // Handle special cases
-        if (aLen == 0)
-            return B[bStart + k];
-        if (bLen == 0)
-            return A[aStart + k];
-        if (k == 0)
-            return Math.min(A[aStart], B[bStart]);
-        int aMid = aLen * k / (aLen + bLen); // a’s middle count
+        if (aLen == 0) return B[bStart + k];
+        if (bLen == 0) return A[aStart + k];
+        if (k == 0) return Math.min(A[aStart], B[bStart]);
+        int aMid = (int) ((long) aLen * k / (aLen + bLen)); // a’s middle count
         int bMid = k - aMid - 1; // b’s middle count
         // make aMid and bMid to be array index
         aMid = aMid + aStart;
@@ -43,23 +43,27 @@ public class Main {
     public static double findMedianSortedArrays(int[] A, int[] B) {
         int m = A.length;
         int n = B.length;
-        if ((m + n) % 2 != 0) // odd
+        if ((m + n) % 2 != 0) { // odd
             return (double) findKth(A, B, (m + n) / 2, 0, m - 1, 0, n - 1);
-        else { // even
-            return (findKth(A, B, (m + n) / 2, 0, m - 1, 0, n - 1)
-                    + findKth(A, B, (m + n) / 2 - 1, 0, m - 1, 0, n - 1)) * 0.5;
+        } else { // even
+            return ((double) findKth(A, B, (m + n) / 2, 0, m - 1, 0, n - 1)
+                            + findKth(A, B, (m + n) / 2 - 1, 0, m - 1, 0, n - 1))
+                    * 0.5;
         }
     }
 
     public static void main(String[] args) {
         int[] A = {1, 4, 5};
         int[] B = {2, 5, 7, 8};
-        double median = findMedianSortedArrays(A,B);
+        double median = sol1.findMedianSortedArrays(A, B);
         System.out.println(median);
+        // The median-comparison rule is exercised on equal-sized arrays.
+        System.out.println(sol2.findMedianSortedArrays(A, new int[] {2, 3, 6}));
     }
 }
 
 // 6.2 Java Solution 2
+// Executable implementation: MedianComparison.java (with a fallback for unequal sizes).
 // Solution 1 is a general solution to find the kth element. We can also come up with a
 // simpler solution which only finds the median of two sorted arrays for this particular
 // problem. Thanks to Gunner86. The description of the algorithm is awesome!

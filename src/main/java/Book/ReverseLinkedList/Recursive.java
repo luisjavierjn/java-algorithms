@@ -1,0 +1,21 @@
+package Book.ReverseLinkedList;
+
+import java.util.*;
+
+// Book section 112.2 Java Solution 2 - Recursive.
+public class Recursive implements Strategy {
+    @Override
+    public ListNode reverseList(ListNode head) {
+        if (head == null || head.next == null) return head;
+
+        // get second node
+        ListNode second = head.next;
+        // set first's next to be null
+        head.next = null;
+
+        ListNode rest = reverseList(second);
+        second.next = head;
+
+        return rest;
+    }
+}

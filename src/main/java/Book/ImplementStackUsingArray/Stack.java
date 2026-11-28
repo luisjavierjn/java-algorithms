@@ -1,0 +1,55 @@
+package Book.ImplementStackUsingArray;
+
+import java.util.*;
+
+// Book section 98.1 A Simple Stack Implementation.
+public class Stack<E> {
+    private E[] arr = null;
+    private int CAP;
+    private int top = -1;
+    private int size = 0;
+
+    @SuppressWarnings("unchecked")
+    public Stack(int cap) {
+        this.CAP = cap;
+        this.arr = (E[]) new Object[cap];
+    }
+
+    public E pop() {
+        if (this.size == 0) {
+            return null;
+        }
+
+        this.size--;
+        E result = this.arr[top];
+        this.arr[top] = null; // prevent memory leaking
+        this.top--;
+
+        return result;
+    }
+
+    public boolean push(E e) {
+        if (isFull()) return false;
+        this.size++;
+        this.arr[++top] = e;
+        return true;
+    }
+
+    public boolean isFull() {
+        return this.size == this.CAP;
+    }
+
+    public String toString() {
+        if (this.size == 0) {
+            return "[]";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < this.size; i++) {
+            sb.append(this.arr[i] + ", ");
+        }
+
+        sb.setLength(sb.length() - 2);
+        return sb.toString();
+    }
+}
